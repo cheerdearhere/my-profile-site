@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>조익(dreamik) - 풀스택 개발자</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Devicon icons */
+        .tech-icon {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+    <style>
+        /* Custom animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(34, 197, 94, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 30px rgba(34, 197, 94, 0.8);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .slide-in-down {
+            animation: slideInDown 0.6s ease-out forwards;
+        }
+
+        .scroll-smooth {
+            scroll-behavior: smooth;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            line-height: 1.2;
+        }
+
+        .skill-badge {
+            @apply bg-gray-900 text-white rounded-lg p-6 text-center
+                   border border-green-500/30 transition-all duration-300 cursor-default
+                   hover:border-green-400 hover:shadow-lg hover:shadow-green-400/30
+                   hover:scale-110 hover:-translate-y-2;
+        }
+
+        .project-card {
+            @apply bg-gray-900 rounded-lg overflow-hidden border border-green-500/30
+                   transition-all duration-300 hover:border-green-400 hover:shadow-lg
+                   hover:shadow-green-400/30 hover:-translate-y-2;
+        }
+
+        .nav-link {
+            @apply text-gray-300 hover:text-green-400 transition-colors duration-300
+                   relative pb-2 after:absolute after:bottom-0 after:left-0 after:w-0
+                   after:h-0.5 after:bg-green-400 after:transition-all after:duration-300
+                   hover:after:w-full;
+        }
+
+        /* Navbar scroll effect */
+        .navbar-scroll {
+            @apply transition-all duration-300;
+        }
+
+        .navbar-scroll.scrolled {
+            @apply bg-gray-900/80 backdrop-blur-sm shadow-lg;
+        }
+
+        /* Mobile menu animation */
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+
+        .mobile-menu.active {
+            max-height: 500px;
+        }
+    </style>
+</head>
+<body class="bg-black text-gray-100 scroll-smooth">
+    <!-- Navigation Bar -->
+    <nav class="navbar-scroll fixed w-full top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0">
+                    <a href="#home" class="text-2xl font-bold text-green-400 hover:text-green-300 transition-colors">
+                        dreamik
+                    </a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#about" class="nav-link">소개</a>
+                    <a href="#skills" class="nav-link">기술</a>
+                    <a href="#projects" class="nav-link">프로젝트</a>
+                    <a href="#contact" class="nav-link">연락처</a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-green-400 transition-colors">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="mobile-menu bg-gray-900 md:hidden">
+                <div class="px-2 pt-2 pb-3 space-y-1">
+                    <a href="#about" class="block px-3 py-2 rounded-md text-gray-300 hover:text-green-400 hover:bg-gray-800 transition-colors">소개</a>
+                    <a href="#skills" class="block px-3 py-2 rounded-md text-gray-300 hover:text-green-400 hover:bg-gray-800 transition-colors">기술</a>
+                    <a href="#projects" class="block px-3 py-2 rounded-md text-gray-300 hover:text-green-400 hover:bg-gray-800 transition-colors">프로젝트</a>
+                    <a href="#contact" class="block px-3 py-2 rounded-md text-gray-300 hover:text-green-400 hover:bg-gray-800 transition-colors">연락처</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center pt-16">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <div class="space-y-6 fade-in-up">
+                <div class="space-y-2">
+                    <h1 class="hero-title font-bold text-green-400">조익</h1>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-gray-100">dreamik</h2>
+                </div>
+                <p class="text-2xl sm:text-3xl text-gray-300 font-light">풀스택 개발자</p>
+                <p class="text-lg text-gray-400 max-w-2xl mx-auto leading-relaxed">
+                    안녕하세요. 풀스택 개발자를 지향하는 조익입니다.<br>
+                    배우려는 태도를 지켜나가 매일 성장하는 모습 보이겠습니다.
+                </p>
+                <div class="pt-8">
+                    <a href="#about" class="inline-flex items-center justify-center space-x-2 px-8 py-3 bg-green-500 hover:bg-green-600 text-black font-semibold rounded-lg transition-all duration-300 hover:shadow-lg hover:shadow-green-500/50">
+                        <span>더 알아보기</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Scroll indicator -->
+            <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2">
+                <div class="animate-bounce text-green-400">
+                    <i class="fas fa-chevron-down text-2xl"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 sm:py-24 bg-gray-900/50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl sm:text-5xl font-bold text-center mb-16 text-green-400 scroll-element">소개</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <!-- Profile Image / Avatar -->
+                <div class="flex justify-center scroll-element">
+                    <div class="w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-gradient-to-br from-green-400 to-emerald-600 flex items-center justify-center shadow-2xl shadow-green-500/30">
+                        <div class="text-center">
+                            <i class="fas fa-user text-8xl text-black"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- About Text -->
+                <div class="space-y-6 scroll-element">
+                    <div class="bg-gray-900/50 rounded-lg p-6 border border-green-500/30 hover:border-green-400 transition-all duration-300">
+                        <h3 class="text-2xl font-bold text-green-400 mb-4">조익 (dreamik)</h3>
+                        <p class="text-gray-300 text-lg leading-relaxed mb-4">
+                            안녕하세요. 풀스택 개발자를 지향하는 조익입니다.
+                        </p>
+                        <p class="text-gray-400 leading-relaxed">
+                            배우려는 태도를 지켜나가 매일 성장하는 모습 보이겠습니다.
+                            최신 기술을 습득하고, 사용자 중심의 솔루션을 만드는 것에 관심이 있습니다.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-gray-900/50 rounded-lg p-4 border border-green-500/30">
+                            <div class="text-3xl font-bold text-green-400">Full Stack</div>
+                            <p class="text-gray-400 text-sm">Frontend & Backend</p>
+                        </div>
+                        <div class="bg-gray-900/50 rounded-lg p-4 border border-green-500/30">
+                            <div class="text-3xl font-bold text-green-400">빠른 학습</div>
+                            <p class="text-gray-400 text-sm">새로운 기술 습득</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 sm:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl sm:text-5xl font-bold text-center mb-16 text-green-400 scroll-element">기술 스택</h2>
+
+            <!-- Frontend Skills -->
+            <div class="mb-16 scroll-element">
+                <h3 class="text-2xl font-bold text-green-400 mb-8">Frontend</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6">
+                    <div class="skill-badge">
+                        <img class="tech-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="HTML5">
+                        <div class="font-semibold text-sm">HTML</div>
+                    </div>
+                    <div class="skill-badge">
+                        <img class="tech-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="CSS3">
+                        <div class="font-semibold text-sm">CSS</div>
+                    </div>
+                    <div class="skill-badge">
+                        <img class="tech-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="JavaScript">
+                        <div class="font-semibold text-sm">JavaScript</div>
+                    </div>
+                    <div class="skill-badge">
+                        <img class="tech-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="React">
+                        <div class="font-semibold text-sm">React</div>
+                    </div>
+                    <div class="skill-badge">
+                        <img class="tech-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vuejs/vuejs-original.svg" alt="Vue">
+                        <div class="font-semibold text-sm">Vue</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Backend Skills -->
+            <div class="mb-16 scroll-element">
+                <h3 class="text-2xl font-bold text-green-400 mb-8">Backend</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6">
+                    <div class="skill-badge">
+                        <img class="tech-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="Java">
+                        <div class="font-semibold text-sm">Java</div>
+                    </div>
+                    <div class="skill-badge">
+                        <img class="tech-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python">
+                        <div class="font-semibold text-sm">Python</div>
+                    </div>
+                    <div class="skill-badge">
+                        <img class="tech-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg" alt="Spring">
+                        <div class="font-semibold text-sm">Spring</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Database Skills -->
+            <div class="mb-16 scroll-element">
+                <h3 class="text-2xl font-bold text-green-400 mb-8">Database</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6">
+                    <div class="skill-badge">
+                        <img class="tech-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/oracle/oracle-original.svg" alt="Oracle">
+                        <div class="font-semibold text-sm">Oracle</div>
+                    </div>
+                    <div class="skill-badge">
+                        <img class="tech-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mariadb/mariadb-original.svg" alt="MariaDB">
+                        <div class="font-semibold text-sm">MariaDB</div>
+                    </div>
+                    <div class="skill-badge">
+                        <img class="tech-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="MySQL">
+                        <div class="font-semibold text-sm">MySQL</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testing Skills -->
+            <div class="scroll-element">
+                <h3 class="text-2xl font-bold text-green-400 mb-8">Testing</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6">
+                    <div class="skill-badge">
+                        <img class="tech-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jest/jest-original.svg" alt="Jest">
+                        <div class="font-semibold text-sm">Jest</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 sm:py-24 bg-gray-900/50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl sm:text-5xl font-bold text-center mb-16 text-green-400 scroll-element">프로젝트</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project Card 1 -->
+                <div class="project-card scroll-element">
+                    <div class="bg-gray-800 h-48 flex items-center justify-center">
+                        <i class="fas fa-code text-6xl text-green-400"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-green-400 mb-2">Todo List 애플리케이션</h3>
+                        <p class="text-gray-300 text-sm mb-4">
+                            순수 JavaScript로 만든 간단한 할일 관리 애플리케이션입니다.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs bg-gray-800 text-green-300 px-3 py-1 rounded">JavaScript</span>
+                            <span class="text-xs bg-gray-800 text-green-300 px-3 py-1 rounded">HTML/CSS</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <a href="#" class="flex-1 text-center py-2 bg-green-500 hover:bg-green-600 text-black font-semibold rounded transition-colors">
+                                <i class="fas fa-external-link-alt mr-2"></i>Demo
+                            </a>
+                            <a href="https://github.com/cheerdearhere" target="_blank" class="flex-1 text-center py-2 border border-green-400 text-green-400 hover:bg-green-400/10 font-semibold rounded transition-colors">
+                                <i class="fab fa-github mr-2"></i>Code
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 2 -->
+                <div class="project-card scroll-element">
+                    <div class="bg-gray-800 h-48 flex items-center justify-center">
+                        <i class="fas fa-database text-6xl text-green-400"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-green-400 mb-2">데이터베이스 프로젝트</h3>
+                        <p class="text-gray-300 text-sm mb-4">
+                            Java와 Oracle을 활용한 데이터베이스 관리 시스템입니다.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs bg-gray-800 text-green-300 px-3 py-1 rounded">Java</span>
+                            <span class="text-xs bg-gray-800 text-green-300 px-3 py-1 rounded">Oracle</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <a href="#" class="flex-1 text-center py-2 bg-green-500 hover:bg-green-600 text-black font-semibold rounded transition-colors">
+                                <i class="fas fa-external-link-alt mr-2"></i>Demo
+                            </a>
+                            <a href="https://github.com/cheerdearhere" target="_blank" class="flex-1 text-center py-2 border border-green-400 text-green-400 hover:bg-green-400/10 font-semibold rounded transition-colors">
+                                <i class="fab fa-github mr-2"></i>Code
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 3 -->
+                <div class="project-card scroll-element">
+                    <div class="bg-gray-800 h-48 flex items-center justify-center">
+                        <i class="fas fa-globe text-6xl text-green-400"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-green-400 mb-2">웹 애플리케이션</h3>
+                        <p class="text-gray-300 text-sm mb-4">
+                            React와 백엔드를 활용한 풀스택 웹 애플리케이션입니다.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs bg-gray-800 text-green-300 px-3 py-1 rounded">React</span>
+                            <span class="text-xs bg-gray-800 text-green-300 px-3 py-1 rounded">Backend</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <a href="#" class="flex-1 text-center py-2 bg-green-500 hover:bg-green-600 text-black font-semibold rounded transition-colors">
+                                <i class="fas fa-external-link-alt mr-2"></i>Demo
+                            </a>
+                            <a href="https://github.com/cheerdearhere" target="_blank" class="flex-1 text-center py-2 border border-green-400 text-green-400 hover:bg-green-400/10 font-semibold rounded transition-colors">
+                                <i class="fab fa-github mr-2"></i>Code
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 sm:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl sm:text-5xl font-bold text-center mb-16 text-green-400 scroll-element">연락처</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-2xl mx-auto">
+                <!-- Email -->
+                <div class="bg-gray-900 rounded-lg p-8 border border-green-500/30 hover:border-green-400 transition-all duration-300 text-center scroll-element">
+                    <div class="mb-4 text-5xl text-green-400">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-100 mb-2">이메일</h3>
+                    <a href="mailto:dream-ik89@naver.com" class="text-green-400 hover:text-green-300 transition-colors text-lg break-all">
+                        dream-ik89@naver.com
+                    </a>
+                </div>
+
+                <!-- GitHub -->
+                <div class="bg-gray-900 rounded-lg p-8 border border-green-500/30 hover:border-green-400 transition-all duration-300 text-center scroll-element">
+                    <div class="mb-4 text-5xl text-green-400">
+                        <i class="fab fa-github"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-100 mb-2">GitHub</h3>
+                    <a href="https://github.com/cheerdearhere" target="_blank" class="text-green-400 hover:text-green-300 transition-colors text-lg">
+                        github.com/cheerdearhere
+                    </a>
+                </div>
+            </div>
+
+            <!-- Quick Contact Form (Optional) -->
+            <div class="max-w-2xl mx-auto mt-16 scroll-element">
+                <div class="bg-gray-900/50 rounded-lg p-8 border border-green-500/30">
+                    <h3 class="text-2xl font-bold text-green-400 mb-6">메시지 남기기</h3>
+                    <form class="space-y-4">
+                        <div>
+                            <input type="text" placeholder="이름" class="w-full px-4 py-3 bg-gray-800 border border-green-500/30 rounded-lg text-gray-100 placeholder-gray-500 focus:outline-none focus:border-green-400 transition-colors" required>
+                        </div>
+                        <div>
+                            <input type="email" placeholder="이메일" class="w-full px-4 py-3 bg-gray-800 border border-green-500/30 rounded-lg text-gray-100 placeholder-gray-500 focus:outline-none focus:border-green-400 transition-colors" required>
+                        </div>
+                        <div>
+                            <textarea placeholder="메시지" rows="4" class="w-full px-4 py-3 bg-gray-800 border border-green-500/30 rounded-lg text-gray-100 placeholder-gray-500 focus:outline-none focus:border-green-400 transition-colors resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3 bg-green-500 hover:bg-green-600 text-black font-semibold rounded-lg transition-all duration-300 hover:shadow-lg hover:shadow-green-500/50">
+                            전송
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black/80 border-t border-green-500/30 py-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="text-center md:text-left">
+                    <p class="text-gray-400">
+                        &copy; 2024 조익(dreamik). All rights reserved.
+                    </p>
+                </div>
+                <div class="flex gap-6">
+                    <a href="https://github.com/cheerdearhere" target="_blank" class="text-gray-400 hover:text-green-400 transition-colors text-2xl">
+                        <i class="fab fa-github"></i>
+                    </a>
+                </div>
+                <button id="scroll-to-top" class="text-gray-400 hover:text-green-400 transition-colors text-2xl">
+                    <i class="fas fa-arrow-up"></i>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+        });
+
+        // Close menu when link is clicked
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+            });
+        });
+
+        // Navbar scroll effect
+        const navbar = document.querySelector('.navbar-scroll');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll to top button
+        const scrollToTopBtn = document.getElementById('scroll-to-top');
+        scrollToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in-up');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe all scroll elements
+        document.querySelectorAll('.scroll-element').forEach(element => {
+            element.style.opacity = '0';
+            observer.observe(element);
+        });
+
+        // Form submission (optional - you can integrate with a backend service)
+        const form = document.querySelector('form');
+        if (form) {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('메시지가 전송되었습니다!');
+                form.reset();
+            });
+        }
+    </script>
+</body>
+</html>

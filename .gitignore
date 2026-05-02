@@ -1,0 +1,25 @@
+# Node modules
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment variables
+.env
+.env.local
+
+# Build and dist
+dist/
+build/
+
+# Logs
+npm-debug.log
+yarn-error.log
